@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>יאפא כנאפה – משוב טעימת מוצרים חדשים</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;600;700;900&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold-lt:#E8C97A;--gold-dk:#9A7A2E;
+  --blue:#071628;--blue2:#0D1F36;--blue3:#102847;
+  --card:rgba(8,20,40,0.82);
+  --w70:rgba(255,255,255,0.7);--w40:rgba(255,255,255,0.4);
+  --w12:rgba(255,255,255,0.12);--w06:rgba(255,255,255,0.06);
+  --red:#d84a4a;
+}
+html,body{width:100%;overflow-x:hidden}
+body{font-family:'Noto Sans Hebrew',sans-serif;background:var(--blue);color:#fff;direction:rtl;min-height:100vh}
+body[lang=ar]{font-family:'Noto Naskh Arabic','Noto Sans Hebrew',sans-serif}
+
+/* ── ISLAMIC BG WRAPPER ── */
+.islamic-bg{position:relative}
+.islamic-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.islamic-bg > *:not(.islamic-canvas){position:relative;z-index:1}
+
+/* ── LOGO BAR ── */
+.logo-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;position:sticky;top:0;z-index:100;overflow:hidden;
+  min-height:88px;background:var(--blue2);
+  border-bottom:1px solid rgba(201,168,76,0.25);
+}
+.logo-bar img{height:64px;width:auto;object-fit:contain;display:block}
+.lang-sw{display:flex;border:2px solid var(--gold);border-radius:30px;overflow:hidden;flex-shrink:0}
+.lb{
+  padding:8px 20px;background:transparent;border:none;font-size:14px;font-weight:700;
+  color:var(--gold-lt);cursor:pointer;font-family:inherit;transition:background 0.2s,color 0.2s;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.lb.active{background:var(--gold);color:#fff}
+
+/* ── PAGE BODY ── */
+.page-body{background:var(--blue2);padding:0 16px 64px;overflow:hidden;min-height:calc(100vh - 88px)}
+.wrap{max-width:660px;margin:0 auto;padding-top:36px}
+
+/* ── PAGE TITLE ── */
+.pg-title{text-align:center;margin-bottom:26px;padding:0 4px}
+.pg-title h1{font-size:28px;font-weight:900;color:var(--gold-lt);line-height:1.35;margin-bottom:10px}
+.divider{display:flex;align-items:center;gap:10px;justify-content:center;margin:10px 0}
+.divider:before,.divider:after{content:'';flex:1;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.divider-icon{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+
+/* ── CARD ── */
+.card{
+  background:var(--card);border:1px solid rgba(201,168,76,0.22);
+  border-radius:16px;padding:22px 18px;margin-bottom:14px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:border-color 0.2s;
+}
+.card.missing{border-color:var(--red)}
+
+/* ── SECTION HEADER ── */
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;padding-bottom:14px;border-bottom:1px solid rgba(201,168,76,0.18)}
+.sec-num{
+  display:flex;align-items:center;justify-content:center;min-width:34px;height:34px;
+  border:1.5px solid var(--gold);border-radius:8px;transform:rotate(45deg);flex-shrink:0;margin:0 4px;
+}
+.sec-num span{transform:rotate(-45deg);font-size:14px;font-weight:800;color:var(--gold-lt)}
+.sec-title{font-size:17px;font-weight:800;color:var(--gold-lt);line-height:1.4}
+
+/* ── QUESTION ── */
+.q{padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.06);border-radius:10px;transition:background 0.2s}
+.q:last-child{border-bottom:none;padding-bottom:4px}
+.q.missing{background:rgba(216,74,74,0.08);box-shadow:0 0 0 1px var(--red);padding-left:10px;padding-right:10px}
+.qrow{display:flex;align-items:flex-start;margin-bottom:12px}
+.qnum{
+  display:flex;align-items:center;justify-content:center;
+  min-width:26px;height:26px;border-radius:50%;background:var(--gold);
+  font-size:12px;font-weight:800;color:#fff;flex-shrink:0;margin-left:10px;margin-top:1px;
+}
+.qtxt{font-size:15px;font-weight:700;color:#fff;line-height:1.5}
+.req{color:var(--gold);margin-right:2px}
+
+/* ── NAME FIELD ── */
+.text-in{
+  width:100%;background:var(--w06);border:1.5px solid var(--w12);border-radius:11px;
+  padding:13px 14px;font-size:15px;color:#fff;font-family:inherit;outline:none;direction:inherit;
+  transition:border-color 0.2s;
+}
+.text-in::placeholder{color:rgba(255,255,255,0.25)}
+.text-in:focus{border-color:var(--gold);background:rgba(201,168,76,0.05)}
+
+/* ── SCALE ── */
+.scale-row{display:flex;gap:6px;justify-content:center;margin-bottom:8px;direction:ltr}
+body[lang] .scale-row{flex-direction:row-reverse}
+.sc-btn{
+  flex:1;max-width:60px;height:46px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:10px;border:1.5px solid var(--w12);background:var(--w06);
+  font-size:15px;font-weight:700;color:var(--w40);cursor:pointer;font-family:inherit;
+  transition:all 0.15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.sc-btn:hover{border-color:rgba(201,168,76,0.5)}
+.sc-btn.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.sc-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--w40);padding:0 2px;max-width:324px;margin:0 auto}
+
+/* ── RADIO OPTIONS ── */
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt-label{
+  display:flex;align-items:center;gap:10px;
+  background:var(--w06);border:1.5px solid var(--w12);border-radius:11px;
+  padding:12px 14px;cursor:pointer;font-size:14px;color:var(--w70);font-family:inherit;
+  transition:border-color 0.18s,background 0.18s,color 0.18s;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  user-select:none;-webkit-user-select:none;
+}
+.opt-label:active{background:rgba(201,168,76,0.08)}
+.opt-label input[type=radio]{width:18px;height:18px;accent-color:var(--gold);flex-shrink:0;cursor:pointer}
+.opt-label.chosen{border-color:var(--gold);background:rgba(201,168,76,0.1);color:#fff}
+
+/* ── TEXTAREA ── */
+textarea{
+  width:100%;background:var(--w06);border:1.5px solid var(--w12);border-radius:11px;
+  padding:12px 14px;font-size:14px;color:#fff;font-family:inherit;
+  min-height:96px;resize:vertical;outline:none;direction:inherit;line-height:1.6;
+  transition:border-color 0.2s;
+}
+textarea::placeholder{color:rgba(255,255,255,0.25)}
+textarea:focus{border-color:var(--gold);background:rgba(201,168,76,0.05)}
+
+/* ── SUBMIT ── */
+.submit-btn{
+  width:100%;padding:16px;background:var(--gold);border:none;border-radius:13px;
+  font-size:16px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;
+  letter-spacing:0.3px;box-shadow:0 4px 20px rgba(201,168,76,0.35);
+  transition:opacity 0.2s,transform 0.1s;margin-top:6px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.submit-btn:hover{opacity:0.9}
+.submit-btn:active{transform:scale(0.985)}
+.submit-btn:disabled{opacity:0.55;cursor:not-allowed}
+.spinner{
+  display:none;width:18px;height:18px;
+  border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;
+  border-radius:50%;animation:spin 0.6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── SUCCESS ── */
+.success{display:none;text-align:center;padding:48px 20px}
+.success .big{font-size:64px;margin-bottom:18px;line-height:1;color:var(--gold)}
+.success h2{font-size:22px;font-weight:900;color:var(--gold-lt);margin-bottom:10px;line-height:1.35}
+.success p{font-size:14px;color:var(--w70);line-height:1.65}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:#b92020;color:#fff;padding:11px 22px;border-radius:10px;
+  font-size:13.5px;font-weight:600;opacity:0;transition:all 0.28s;z-index:9999;
+  pointer-events:none;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── FOOTER ── */
+.footer{text-align:center;font-size:11px;color:rgba(255,255,255,0.2);margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.07)}
+
+/* ── LANGUAGE ── */
+.he-txt,.ar-txt{display:none}
+body[lang=he] .he-txt{display:block}
+body[lang=ar] .ar-txt{display:block}
+body[lang=he] span.he-txt{display:inline}
+body[lang=ar] span.ar-txt{display:inline}
+
+/* ── RESPONSIVE ── */
+@media(max-width:480px){
+  .logo-bar img{height:52px}
+  .logo-bar{min-height:72px;padding:10px 14px}
+  .lb{padding:7px 14px;font-size:13px}
+  .card{padding:18px 14px}
+  .pg-title h1{font-size:24px}
+  .sec-title{font-size:16px}
+  .qtxt{font-size:14px}
+  .sc-btn{height:44px;font-size:14px}
+}
+.pg-title p{font-size:13.5px;color:var(--w70);line-height:1.7;font-weight:300;max-width:560px;margin:0 auto}
+.prod-head{display:flex;align-items:center;gap:12px;margin-bottom:4px;padding-bottom:14px;border-bottom:1px solid rgba(201,168,76,0.18)}
+.prod-title{font-size:20px;font-weight:900;color:var(--gold-lt);line-height:1.3}
+.sub-q{padding-top:16px}
+.sub-q .qtxt{font-size:14px;font-weight:600;color:rgba(255,255,255,0.85)}
+.mini-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-lt);font-size:11px;font-weight:800;flex-shrink:0;margin-left:9px;margin-top:1px}
+.why-wrap{margin-top:14px}
+</style>
+</head>
+<body lang="he">
+
+<div class="logo-bar islamic-bg" id="logoBar">
+  <canvas class="islamic-canvas" id="canvasLogo"></canvas>
+  <img src="https://d25t2285lxl5rf.cloudfront.net/images/shops/44092.png" alt="Yaffa Knafeh" onerror="this.style.display='none'">
+  <div class="lang-sw">
+    <button type="button" class="lb active" id="btn-he" onclick="setLang('he')">עברית</button>
+    <button type="button" class="lb" id="btn-ar" onclick="setLang('ar')">عربي</button>
+  </div>
+</div>
+
+<div class="page-body islamic-bg" id="pageBody">
+  <canvas class="islamic-canvas" id="canvasBody"></canvas>
+  <div class="wrap">
+
+    <div class="success" id="successScreen">
+      <div class="big">&#10003;</div>
+      <h2 class="he-txt">תודה רבה על המשוב!</h2>
+      <h2 class="ar-txt">شكراً جزيلاً على ملاحظاتكم!</h2>
+      <p class="he-txt">חוות הדעת שלכם נשמרה ותעזור לנו להגיע לתוצאה הטובה ביותר לפני ההשקה.</p>
+      <p class="ar-txt">تم حفظ رأيكم وسيساعدنا في الوصول إلى أفضل نتيجة قبل الإطلاق.</p>
+    </div>
+
+    <form id="mainForm" onsubmit="handleSubmit(event)" novalidate>
+      <div class="pg-title">
+        <h1 class="he-txt">משוב - טעימת מוצרים חדשים</h1>
+        <h1 class="ar-txt">ملاحظات - تذوّق منتجات جديدة</h1>
+        <div class="divider"><div class="divider-icon"></div></div>
+        <p class="he-txt">לקראת השקת המוצרים החדשים שלנו, חשוב לנו לשמוע את חוות דעתכם. אנא דרגו כל מוצר מ־1 עד 5 והתייחסו לטעם, למרקם, למתיקות ולנראות המוצר. נשמח לקבל משוב כנה והצעות לשיפור, כדי שנוכל להגיע לתוצאה הטובה ביותר לפני ההשקה.</p>
+        <p class="ar-txt">قبيل إطلاق منتجاتنا الجديدة، يهمّنا أن نسمع رأيكم. يرجى تقييم كل منتج من 1 إلى 5 مع التطرّق إلى الطعم والقوام والحلاوة وشكل المنتج. يسعدنا تلقّي ملاحظات صادقة واقتراحات للتحسين، لنصل إلى أفضل نتيجة قبل الإطلاق.</p>
+      </div>
+
+      <div id="productCards"></div>
+
+      <div class="card" id="bestCard">
+        <div class="prod-head">
+          <div class="sec-num"><span>5</span></div>
+          <div class="sec-title">
+            <span class="he-txt">איזה מהמוצרים לדעתכם יהיה המוצלח ביותר בקרב הלקוחות שלנו ומדוע?</span>
+            <span class="ar-txt">برأيكم، أيّ من المنتجات سيحقق أكبر نجاح لدى زبائننا، ولماذا؟</span>
+          </div>
+        </div>
+        <div class="opts" id="bestOpts" style="margin-top:16px"></div>
+        <div class="why-wrap">
+          <div class="qrow" style="margin-bottom:10px">
+            <div class="qtxt" style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.85)">
+              <span class="he-txt">ומדוע?</span><span class="ar-txt">ولماذا؟</span>
+            </div>
+          </div>
+          <textarea id="bestWhy" class="ph-field"></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="he-txt">שליחת המשוב</span><span class="ar-txt">إرسال الملاحظات</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+    </form>
+
+    <div class="footer">
+      <span class="he-txt">© 2026 יאפא כנאפה · כל הזכויות שמורות</span>
+      <span class="ar-txt">© 2026 يافا كنافة · جميع الحقوق محفوظة</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* Paste the deployed Google Apps Script Web App URL here */
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwV7QAKIe3I__OWw581Syvs6C0R_Ui_Tc6XlEETRCSO2QnlPKCsdONRd2_9Nx9RUOpD/exec';
+
+const PRODUCTS = [
+  { he: 'מדלואה',                       ar: 'مدلوعة' },
+  { he: 'מפרוקה',                       ar: 'مفروكة' },
+  { he: 'מלבי תמרים ובננה',             ar: 'مهلبية تمر وموز' },
+  { he: 'כדורי תמרים מצופים בשוקולד',   ar: 'كرات تمر مغطاة بالشوكولاتة' }
+];
+
+const scores = {}; // p1..p4 -> 1..5
+
+function buildProducts() {
+  let html = '';
+  PRODUCTS.forEach((p, i) => {
+    const n = i + 1;
+    let btns = '';
+    for (let v = 1; v <= 5; v++)
+      btns += `<button type="button" class="sc-btn" data-p="${n}" data-val="${v}" onclick="setScore(${n},${v})">${v}</button>`;
+    html += `<div class="card" id="prod${n}">
+      <div class="prod-head">
+        <div class="sec-num"><span>${n}</span></div>
+        <div class="prod-title"><span class="he-txt">${p.he}</span><span class="ar-txt">${p.ar}</span></div>
+      </div>
+      <div class="q sub-q" id="rate${n}" style="border-bottom:none">
+        <div class="qrow">
+          <span class="mini-num">1</span>
+          <div class="qtxt"><span class="he-txt">דרגו את המוצר מ־1 עד 5<span class="req"> *</span></span><span class="ar-txt">قيّموا المنتج من 1 إلى 5<span class="req"> *</span></span></div>
+        </div>
+        <div class="scale-row">${btns}</div>
+        <div class="sc-labels">
+          <span><span class="he-txt">גרוע מאוד</span><span class="ar-txt">سيء جداً</span></span>
+          <span><span class="he-txt">מעולה</span><span class="ar-txt">ممتاز</span></span>
+        </div>
+      </div>
+      <div class="sub-q">
+        <div class="qrow">
+          <span class="mini-num">2</span>
+          <div class="qtxt"><span class="he-txt">מה אהבתם במוצר?</span><span class="ar-txt">ما الذي أعجبكم في المنتج؟</span></div>
+        </div>
+        <textarea id="liked${n}" class="ph-field"></textarea>
+      </div>
+      <div class="sub-q">
+        <div class="qrow">
+          <span class="mini-num">3</span>
+          <div class="qtxt"><span class="he-txt">מה הייתם משנים או משפרים במוצר?</span><span class="ar-txt">ما الذي ترغبون في تغييره أو تحسينه في المنتج؟</span></div>
+        </div>
+        <textarea id="improve${n}" class="ph-field"></textarea>
+      </div>
+    </div>`;
+  });
+  document.getElementById('productCards').innerHTML = html;
+
+  document.getElementById('bestOpts').innerHTML = PRODUCTS.map((p, i) =>
+    `<label class="opt-label"><input type="radio" name="best" value="${i}" onchange="markOpt(this)">
+      <span class="he-txt">${p.he}</span><span class="ar-txt">${p.ar}</span></label>`).join('');
+}
+
+function setScore(p, val) {
+  scores['p' + p] = val;
+  document.querySelectorAll(`.sc-btn[data-p="${p}"]`).forEach(b =>
+    b.classList.toggle('on', parseInt(b.dataset.val) === val));
+  document.getElementById('rate' + p).classList.remove('missing');
+  document.getElementById('prod' + p).classList.remove('missing');
+}
+
+function markOpt(input) {
+  input.closest('.opts').querySelectorAll('.opt-label').forEach(l => l.classList.remove('chosen'));
+  input.closest('.opt-label').classList.add('chosen');
+}
+
+function setLang(lang) {
+  document.body.setAttribute('lang', lang);
+  document.getElementById('btn-he').classList.toggle('active', lang === 'he');
+  document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+  document.querySelectorAll('.ph-field').forEach(t =>
+    t.placeholder = lang === 'ar' ? 'اكتبوا إجابتكم هنا...' : 'כתבו את תשובתכם כאן...');
+  initCanvases();
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function validate() {
+  const ar = document.body.getAttribute('lang') === 'ar';
+  for (let i = 1; i <= PRODUCTS.length; i++) {
+    if (!scores['p' + i]) {
+      const card = document.getElementById('prod' + i);
+      card.classList.add('missing');
+      const p = PRODUCTS[i - 1];
+      showToast(ar ? `يرجى تقييم ${p.ar} من 1 إلى 5` : `נא לדרג את ${p.he} מ־1 עד 5`);
+      window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' });
+      return false;
+    }
+  }
+  return true;
+}
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  if (!validate()) return;
+  const btn = document.getElementById('submitBtn'), sp = document.getElementById('spinner');
+  btn.disabled = true; sp.style.display = 'block';
+
+  const data = { timestamp: new Date().toISOString(), language: document.body.getAttribute('lang') || 'he' };
+  PRODUCTS.forEach((p, i) => {
+    const n = i + 1;
+    data['p' + n + '_rating']  = scores['p' + n];
+    data['p' + n + '_liked']   = document.getElementById('liked' + n).value.trim();
+    data['p' + n + '_improve'] = document.getElementById('improve' + n).value.trim();
+  });
+  const best = document.querySelector('input[name="best"]:checked');
+  data.best_product = best ? PRODUCTS[+best.value].he + ' / ' + PRODUCTS[+best.value].ar : '';
+  data.best_why = document.getElementById('bestWhy').value.trim();
+
+  try {
+    if (SHEET_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+      await fetch(SHEET_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      });
+    }
+    document.getElementById('mainForm').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    btn.disabled = false; sp.style.display = 'none';
+    showToast(document.body.getAttribute('lang') === 'ar' ? 'خطأ في الإرسال، حاول مرة أخرى' : 'שגיאה בשליחה, נסו שוב');
+  }
+}
+
+/* ══════════════════════════════════════════
+   ISLAMIC GEOMETRIC BACKGROUND — Canvas
+   10-fold star pattern, tiled and blurred
+══════════════════════════════════════════ */
+function drawStarCell(ctx, cx, cy, T) {
+  const R = T * 0.46, r = T * 0.22, n = 10;
+  ctx.beginPath();
+  for (let i = 0; i < n * 2; i++) {
+    const a = (Math.PI / n) * i - Math.PI / 2;
+    const rad = i % 2 === 0 ? R : r;
+    const x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, r * 0.75, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, R * 1.02, 0, Math.PI * 2); ctx.stroke();
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 / n) * i - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + R * Math.cos(a), cy + R * Math.sin(a));
+    ctx.lineTo(cx + T * 0.52 * Math.cos(a), cy + T * 0.52 * Math.sin(a));
+    ctx.stroke();
+  }
+  for (let i = 0; i < n; i++) {
+    const a1 = (Math.PI * 2 / n) * i - Math.PI / 2;
+    const a2 = (Math.PI * 2 / n) * (i + 0.5) - Math.PI / 2;
+    const a3 = (Math.PI * 2 / n) * (i + 1) - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + r * Math.cos(a1), cy + r * Math.sin(a1));
+    ctx.lineTo(cx + r * 1.55 * Math.cos(a2), cy + r * 1.55 * Math.sin(a2));
+    ctx.lineTo(cx + r * Math.cos(a3), cy + r * Math.sin(a3));
+    ctx.stroke();
+  }
+}
+
+function drawIslamicPattern(canvas, strokeAlpha) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height, T = 110;
+  ctx.fillStyle = '#0D1F36';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,255,255,' + strokeAlpha + ')';
+  ctx.lineWidth = 1.2;
+  const cols = Math.ceil(W / T) + 2, rows = Math.ceil(H / T) + 2;
+  for (let row = -1; row < rows; row++)
+    for (let col = -1; col < cols; col++)
+      drawStarCell(ctx, col * T + T / 2, row * T + T / 2, T);
+}
+
+function paint(canvasId, containerId, blurPx, alpha) {
+  const c = document.getElementById(containerId);
+  const cv = document.getElementById(canvasId);
+  const w = c.offsetWidth || window.innerWidth;
+  const h = c.offsetHeight || 300;
+  if (cv.width === w && cv.height === h) return; // nothing changed
+  cv.width = w; cv.height = h;
+  drawIslamicPattern(cv, alpha);
+  cv.style.filter = 'blur(' + blurPx + 'px)';
+}
+
+function initCanvases() {
+  paint('canvasLogo', 'logoBar', 3, 0.12);
+  paint('canvasBody', 'pageBody', 5, 0.10);
+}
+
+window.addEventListener('DOMContentLoaded', function () {
+  buildProducts();
+  setLang('he');
+  initCanvases();
+  new ResizeObserver(initCanvases).observe(document.getElementById('pageBody'));
+  window.addEventListener('resize', initCanvases);
+});
+</script>
+</body>
+</html>
