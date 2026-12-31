@@ -191,6 +191,7 @@ body[lang=ar] span.ar-txt{display:inline}
 .sub-q .qtxt{font-size:14px;font-weight:600;color:rgba(255,255,255,0.85)}
 .mini-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-lt);font-size:11px;font-weight:800;flex-shrink:0;margin-left:9px;margin-top:1px}
 .why-wrap{margin-top:14px}
+.prod-desc{font-size:13px;color:var(--w70);line-height:1.55;margin-top:3px;font-weight:400}
 </style>
 </head>
 <body lang="he">
@@ -229,7 +230,7 @@ body[lang=ar] span.ar-txt{display:inline}
 
       <div class="card" id="bestCard">
         <div class="prod-head">
-          <div class="sec-num"><span>5</span></div>
+          <div class="sec-num"><span>6</span></div>
           <div class="sec-title">
             <span class="he-txt">איזה מהמוצרים לדעתכם יהיה המוצלח ביותר בקרב הלקוחות שלנו ומדוע?</span>
             <span class="ar-txt">برأيكم، أيّ من المنتجات سيحقق أكبر نجاح لدى زبائننا، ولماذا؟</span>
@@ -266,10 +267,18 @@ body[lang=ar] span.ar-txt{display:inline}
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwV7QAKIe3I__OWw581Syvs6C0R_Ui_Tc6XlEETRCSO2QnlPKCsdONRd2_9Nx9RUOpD/exec';
 
 const PRODUCTS = [
-  { he: 'מדלואה',                       ar: 'مدلوعة' },
-  { he: 'מפרוקה',                       ar: 'مفروكة' },
-  { he: 'מלבי תמרים ובננה',             ar: 'مهلبية تمر وموز' },
-  { he: 'כדורי תמרים מצופים בשוקולד',   ar: 'كرات تمر مغطاة بالشوكولاتة' }
+  { he: 'מלבי תמרים וקצפת בננה', ar: 'مهلبية تمر وكريمة موز',
+    dhe: '', dar: '' },
+  { he: 'מדלוקה / מדלואה', ar: 'مدلوقة / مدلوعة',
+    dhe: 'שכבה של בצק כנאפה נבולסית, שכבת אישתה ופיצוחים קלויים',
+    dar: 'طبقة من عجينة الكنافة النابلسية، طبقة قشطة ومكسرات محمّصة' },
+  { he: 'מפרוקה פיסטוק', ar: 'مفروكة فستق',
+    dhe: 'בצק פיסטוק וכנאפה עם שכבת אישתה',
+    dar: 'عجينة فستق وكنافة مع طبقة قشطة' },
+  { he: 'כדורי תמרים פיסטוק ושוקולד', ar: 'كرات تمر بالفستق والشوكولاتة',
+    dhe: '', dar: '' },
+  { he: 'כדורי תמרים קאשיו ושוקולד', ar: 'كرات تمر بالكاجو والشوكولاتة',
+    dhe: '', dar: '' }
 ];
 
 const scores = {}; // p1..p4 -> 1..5
@@ -284,7 +293,10 @@ function buildProducts() {
     html += `<div class="card" id="prod${n}">
       <div class="prod-head">
         <div class="sec-num"><span>${n}</span></div>
-        <div class="prod-title"><span class="he-txt">${p.he}</span><span class="ar-txt">${p.ar}</span></div>
+        <div>
+          <div class="prod-title"><span class="he-txt">${p.he}</span><span class="ar-txt">${p.ar}</span></div>
+          ${p.dhe ? `<div class="prod-desc"><span class="he-txt">${p.dhe}</span><span class="ar-txt">${p.dar}</span></div>` : ''}
+        </div>
       </div>
       <div class="q sub-q" id="rate${n}" style="border-bottom:none">
         <div class="qrow">
